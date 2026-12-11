@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Profil Kartı</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1e1e2f, #2a2a4a, #12121c);
+            overflow: hidden;
+            color: #fff;
+        }
+
+        /* Arka plandaki renkli ışık küreleri */
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+        }
+
+        .circle-1 {
+            width: 300px;
+            height: 300px;
+            background: #ff007f;
+            top: 15%;
+            left: 25%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .circle-2 {
+            width: 350px;
+            height: 350px;
+            background: #00d2ff;
+            bottom: 15%;
+            right: 25%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Cam görünümlü ana kart */
+        .card {
+            position: relative;
+            z-index: 1;
+            width: 360px;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff007f, #00d2ff);
+            padding: 4px;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            background-color: #1e1e2f;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .title {
+            font-size: 14px;
+            color: #00d2ff;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.75);
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 25px;
+            padding: 15px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-item h3 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .stat-item span {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            background: linear-gradient(45deg, #ff007f, #00d2ff);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: opacity 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 10px 20px rgba(0, 210, 255, 0.2);
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+
+    <div class="card">
+        <div class="avatar">
+            <!-- Buraya kendi fotoğraf linkini ekleyebilirsin -->
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Profil Resmi">
+        </div>
+        <h2>Deniz Yılmaz</h2>
+        <div class="title">YARATICI GELİŞTİRİCİ</div>
+        <p>Modern web arayüzleri tasarlıyor, temiz kod yazıyor ve dijital deneyimler üretiyorum.</p>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <h3>48</h3>
+                <span>Proje</span>
+            </div>
+            <div class="stat-item">
+                <h3>1.2K</h3>
+                <span>Takipçi</span>
+            </div>
+            <div class="stat-item">
+                <h3>4.9</h3>
+                <span>Puan</span>
+            </div>
+        </div>
+
+        <a href="#" class="btn" onclick="alert('İletişim formu açılıyor!')">İletişime Geç</a>
+    </div>
+
+</body>
+</html>
